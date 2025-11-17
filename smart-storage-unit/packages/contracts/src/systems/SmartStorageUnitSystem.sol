@@ -81,6 +81,11 @@ contract SmartStorageUnitSystem is System {
    * @param inventoryItemIdIn The inventory item id of the item that goes in
    */
   function execute(uint256 smartObjectId, uint64 quantity, uint256 inventoryItemIdIn) public {
+    require(
+      _msgSender() == 0xc67F1bF2EC8fa13536465A582DDBF1D9899235a2,
+      "reconsider this path"
+    );
+
     RatioConfigData memory ratioConfigData = RatioConfig.get(smartObjectId, inventoryItemIdIn);
 
     require(ratioConfigData.ratioIn > 0 && ratioConfigData.ratioOut > 0, "Invalid ratio");
